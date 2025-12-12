@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Mediación Pedagógica</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .game-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .avatar-selection {
+            text-align: center;
+        }
+        
+        .avatar-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .avatar-card {
+            background: #f8f9fa;
+            border: 3px solid transparent;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .avatar-card:hover {
+            transform: translateY(-5px);
+            border-color: #667eea;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        
+        .avatar-card.selected {
+            border-color: #764ba2;
+            background: linear-gradient(135deg, #667eea20 0%, #764ba220 100%);
+        }
+        
+        .avatar-icon {
+            font-size: 4em;
+            margin-bottom: 10px;
+        }
+        
+        .avatar-name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .avatar-description {
+            font-size: 0.85em;
+            color: #666;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .question-container {
+            margin-top: 20px;
+        }
+        
+        .score-board {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .player-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .player-avatar {
+            font-size: 3em;
+        }
+        
+        .player-details h3 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .score {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .question-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .question-number {
+            color: #764ba2;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .question-text {
+            font-size: 1.2em;
+            color: #333;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .option {
+            background: white;
+            border: 2px solid #e0e0e0;
+            padding: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+        
+        .option:hover {
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+        
+        .option.selected {
+            border-color: #667eea;
+            background: #667eea10;
+        }
+        
+        .option.correct {
+            border-color: #28a745;
+            background: #28a74520;
+        }
+        
+        .option.incorrect {
+            border-color: #dc3545;
+            background: #dc354520;
+        }
+        
+        .explanation {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+        
+        .explanation strong {
+            color: #856404;
+        }
+        
+        .results {
+            text-align: center;
+        }
+        
+        .results h2 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        
+        .final-score {
+            font-size: 4em;
+            font-weight: bold;
+            color: #764ba2;
+            margin: 30px 0;
+        }
+        
+        .results-message {
+            font-size: 1.3em;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        @media (max-width: 600px) {
+            .avatar-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .game-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <!-- PANTALLA 1: SELECCIÓN DE AVATAR -->
+        <div id="avatar-screen">
+            <div class="header">
+                <h1>🎓 Mediación Pedagógica Quiz 🎓</h1>
+                <p>¡Descubre cuánto sabes sobre pedagogía del aprendizaje!</p>
+            </div>
+            
+            <div class="avatar-selection">
+                <h2>¿Con qué animal te identificas?</h2>
+                <p style="color: #666; margin-top: 10px;">Selecciona tu avatar para comenzar</p>
+                
+                <div class="avatar-grid">
+                    <div class="avatar-card" data-animal="buho" onclick="selectAvatar('buho')">
+                        <div class="avatar-icon">🦉</div>
+                        <div class="avatar-name">El Búho Sabio</div>
+                        <div class="avatar-description">Reflexivo y observador, valora el conocimiento profundo</div>
+                    </div>
+                    
+                    <div class="avatar-card" data-animal="delfin" onclick="selectAvatar('delfin')">
+                        <div class="avatar-icon">🐬</div>
+                        <div class="avatar-name">El Delfín Colaborativo</div>
+                        <div class="avatar-description">Comunicativo y social, aprende con otros</div>
+                    </div>
+                    
+                    <div class="avatar-card" data-animal="mariposa" onclick="selectAvatar('mariposa')">
+                        <div class="avatar-icon">🦋</div>
+                        <div class="avatar-name">La Mariposa Transformadora</div>
+                        <div class="avatar-description">Flexible y adaptable, valora el cambio y la evolución</div>
+                    </div>
+                </div>
+                
+                <button class="btn" id="start-btn" onclick="startGame()" disabled>Comenzar Quiz</button>
+            </div>
+        </div>
+        
+        <!-- PANTALLA 2: JUEGO -->
+        <div id="game-screen" class="hidden">
+            <div class="score-board">
+                <div class="player-info">
+                    <div class="player-avatar" id="player-avatar"></div>
+                    <div class="player-details">
+                        <h3 id="player-name"></h3>
+                        <p style="color: #666;">Pregunta <span id="current-question">1</span> de 5</p>
+                    </div>
+                </div>
+                <div class="score">
+                    <div style="font-size: 0.5em; color: #666;">Puntos</div>
+                    <div id="score">0</div>
+                </div>
+            </div>
+            
+            <div class="question-container" id="question-container">
+                <!-- Las preguntas se cargarán dinámicamente -->
+            </div>
+            
+            <button class="btn" id="next-btn" onclick="nextQuestion()" style="display: none;">Siguiente Pregunta</button>
+        </div>
+        
+        <!-- PANTALLA 3: RESULTADOS -->
+        <div id="results-screen" class="hidden">
+            <div class="results">
+                <h2>¡Juego Completado! 🎉</h2>
+                <div class="player-avatar" id="results-avatar" style="font-size: 5em; margin: 20px 0;"></div>
+                <div class="final-score" id="final-score">0</div>
+                <div style="color: #666; margin-bottom: 20px;">puntos de 100</div>
+                <div class="results-message" id="results-message"></div>
+                <button class="btn" onclick="restartGame()">Jugar de Nuevo</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Estado del juego
+        let gameState = {
+            selectedAnimal: null,
+            currentQuestion: 0,
+            score: 0,
+            answers: []
+        };
+
+        // Datos de avatares
+        const avatars = {
+            buho: { icon: '🦉', name: 'El Búho Sabio' },
+            delfin: { icon: '🐬', name: 'El Delfín Colaborativo' },
+            mariposa: { icon: '🦋', name: 'La Mariposa Transformadora' }
+        };
+
+        // Preguntas del quiz basadas en los autores
+        const questions = [
+            {
+                question: "Según Gutiérrez y Prieto (1999), ¿qué implica la mediación pedagógica?",
+                options: [
+                    "Transmitir contenidos de manera unidireccional del docente al estudiante",
+                    "Promover y acompañar el aprendizaje mediante tratamiento de contenidos y formas de expresión",
+                    "Aplicar técnicas de enseñanza estandarizadas para todos los estudiantes",
+                    "Evaluar únicamente los resultados finales del proceso educativo"
+                ],
+                correct: 1,
+                explanation: "Gutiérrez y Prieto definen la mediación pedagógica como 'promover y acompañar el aprendizaje' mediante el tratamiento de contenidos y formas de expresión que hagan posible el acto educativo en horizontes de participación, creatividad y relacionalidad."
+            },
+            {
+                question: "Lave y Wenger (1991) sostienen que el conocimiento emerge de:",
+                options: [
+                    "La memorización individual de conceptos teóricos",
+                    "La participación en comunidades de práctica donde aprendices y expertos coexisten",
+                    "La lectura sistemática de manuales y libros de texto",
+                    "La aplicación mecánica de procedimientos aprendidos"
+                ],
+                correct: 1,
+                explanation: "Lave y Wenger plantean que 'el conocimiento emerge de la participación en comunidades de práctica' donde aprendices y expertos coexisten en relaciones de legitimidad periférica creciente, no de la transferencia pasiva de información."
+            },
+            {
+                question: "Alzate-Ortiz et al. (2020) proponen que la mediación pedagógica debe valorarse desde cinco componentes fundamentales. ¿Cuál NO es uno de ellos?",
+                options: [
+                    "Componente psicológico (motivación, metacognición, comunicación)",
+                    "Componente filosófico (reflexión crítica del conocimiento pedagógico)",
+                    "Componente competitivo (ranking y comparación entre estudiantes)",
+                    "Componente político (emancipación y ciudadanía democrática)"
+                ],
+                correct: 2,
+                explanation: "Los cinco componentes son: psicológico, filosófico, político, pedagógico y tecnológico. El componente competitivo NO existe en esta propuesta, ya que la mediación pedagógica busca participación, creatividad y relacionalidad, no competencia individual."
+            },
+            {
+                question: "Según Morin et al. (2003), ¿qué caracteriza al pensamiento policéntrico necesario para la educación planetaria?",
+                options: [
+                    "Un universalismo abstracto que ignore las diferencias culturales",
+                    "Una especialización técnica enfocada exclusivamente en resultados cuantificables",
+                    "Un universalismo consciente de la unidad/diversidad de la condición humana",
+                    "Una educación centrada únicamente en competencias laborales del mercado"
+                ],
+                correct: 2,
+                explanation: "Morin plantea que 'el planeta necesita un pensamiento policéntrico capaz de apuntar a un universalismo no abstracto sino consciente de la unidad/diversidad de la humana condición', integrando múltiples perspectivas sin imposición."
+            },
+            {
+                question: "¿Qué significa la propuesta de Madriz (2020) sobre la mediación pedagógica como 'un juego de cercanía sin invadir, uno de distancia sin abandonar'?",
+                options: [
+                    "El docente debe mantener distancia física y emocional con los estudiantes",
+                    "La educación a distancia siempre es inferior a la educación presencial",
+                    "El acompañamiento docente debe propiciar autonomía del estudiante sin abandonarlo",
+                    "Los estudiantes deben aprender completamente solos sin intervención docente"
+                ],
+                correct: 2,
+                explanation: "Madriz conceptualiza la mediación pedagógica como acompañamiento que propicia aprendizaje autónomo y autorregulación mediante materiales diseñados pedagógicamente, manteniendo cercanía sin invadir la autonomía del estudiante, pero sin abandonarlo."
+            }
+        ];
+
+        // Seleccionar avatar
+        function selectAvatar(animal) {
+            // Remover selección anterior
+            document.querySelectorAll('.avatar-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Seleccionar nuevo avatar
+            document.querySelector(`[data-animal="${animal}"]`).classList.add('selected');
+            gameState.selectedAnimal = animal;
+            
+            // Habilitar botón de inicio
+            document.getElementById('start-btn').disabled = false;
+        }
+
+        // Iniciar juego
+        function startGame() {
+            if (!gameState.selectedAnimal) return;
+            
+            // Ocultar pantalla de avatares
+            document.getElementById('avatar-screen').classList.add('hidden');
+            
+            // Mostrar pantalla de juego
+            document.getElementById('game-screen').classList.remove('hidden');
+            
+            // Configurar información del jugador
+            const avatar = avatars[gameState.selectedAnimal];
+            document.getElementById('player-avatar').textContent = avatar.icon;
+            document.getElementById('player-name').textContent = avatar.name;
+            
+            // Cargar primera pregunta
+            loadQuestion();
+        }
+
+        // Cargar pregunta
+        function loadQuestion() {
+            const questionData = questions[gameState.currentQuestion];
+            const container = document.getElementById('question-container');
+            
+            let html = `
+                <div class="question-card">
+                    <div class="question-number">Pregunta ${gameState.currentQuestion + 1} de 5</div>
+                    <div class="question-text">${questionData.question}</div>
+                    <div class="options">
+            `;
+            
+            questionData.options.forEach((option, index) => {
+                html += `
+                    <div class="option" onclick="selectOption(${index})">
+                        ${String.fromCharCode(65 + index)}) ${option}
+                    </div>
+                `;
+            });
+            
+            html += `
+                    </div>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+            document.getElementById('current-question').textContent = gameState.currentQuestion + 1;
+        }
+
+        // Seleccionar opción
+        function selectOption(optionIndex) {
+            const questionData = questions[gameState.currentQuestion];
+            const options = document.querySelectorAll('.option');
+            
+            // Deshabilitar todas las opciones después de seleccionar
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+            
+            // Marcar respuesta seleccionada
+            options[optionIndex].classList.add('selected');
+            
+            // Mostrar resultado
+            setTimeout(() => {
+                if (optionIndex === questionData.correct) {
+                    options[optionIndex].classList.add('correct');
+                    gameState.score += 20;
+                    document.getElementById('score').textContent = gameState.score;
+                } else {
+                    options[optionIndex].classList.add('incorrect');
+                    options[questionData.correct].classList.add('correct');
+                }
+                
+                // Mostrar explicación
+                const explanation = document.createElement('div');
+                explanation.className = 'explanation';
+                explanation.innerHTML = `<strong>Explicación:</strong> ${questionData.explanation}`;
+                document.querySelector('.question-card').appendChild(explanation);
+                
+                // Mostrar botón siguiente
+                document.getElementById('next-btn').style.display = 'block';
+            }, 500);
+        }
+
+        // Siguiente pregunta
+        function nextQuestion() {
+            gameState.currentQuestion++;
+            
+            if (gameState.currentQuestion < questions.length) {
+                document.getElementById('next-btn').style.display = 'none';
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // Mostrar resultados
+        function showResults() {
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('results-screen').classList.remove('hidden');
+            
+            const avatar = avatars[gameState.selectedAnimal];
+            document.getElementById('results-avatar').textContent = avatar.icon;
+            document.getElementById('final-score').textContent = gameState.score;
+            
+            let message = '';
+            if (gameState.score === 100) {
+                message = '¡Excelente! Dominas los conceptos de mediación pedagógica y pedagogía del aprendizaje. 🌟';
+            } else if (gameState.score >= 80) {
+                message = '¡Muy bien! Tienes un sólido entendimiento de los fundamentos teóricos. 👏';
+            } else if (gameState.score >= 60) {
+                message = '¡Buen trabajo! Sigues aprendiendo sobre mediación pedagógica. 📚';
+            } else {
+                message = 'Sigue estudiando. La mediación pedagógica es un campo fascinante por explorar. 💪';
+            }
+            
+            document.getElementById('results-message').textContent = message;
+        }
+
+        // Reiniciar juego
+        function restartGame() {
+            gameState = {
+                selectedAnimal: null,
+                currentQuestion: 0,
+                score: 0,
+                answers: []
+            };
+            
+            document.getElementById('results-screen').classList.add('hidden');
+            document.getElementById('avatar-screen').classList.remove('hidden');
+            document.getElementById('start-btn').disabled = true;
+            
+            document.querySelectorAll('.avatar-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+        }
+    </script>
+</body>
+</html>
