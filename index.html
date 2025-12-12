@@ -237,9 +237,30 @@
         }
         
         .results-message {
-            font-size: 1.3em;
-            color: #666;
+            font-size: 1em;
+            color: #333;
             margin-bottom: 30px;
+            text-align: left;
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            line-height: 1.8;
+        }
+        
+        .results-message h3 {
+            margin-bottom: 15px;
+        }
+        
+        .results-message p {
+            margin-bottom: 10px;
+        }
+        
+        .results-message strong {
+            color: #667eea;
+        }
+        
+        .results-message em {
+            font-style: italic;
         }
         
         .hidden {
@@ -522,18 +543,112 @@
             document.getElementById('results-avatar').textContent = avatar.icon;
             document.getElementById('final-score').textContent = gameState.score;
             
-            let message = '';
-            if (gameState.score === 100) {
-                message = '¡Excelente! Dominas los conceptos de mediación pedagógica y pedagogía del aprendizaje. 🌟';
-            } else if (gameState.score >= 80) {
-                message = '¡Muy bien! Tienes un sólido entendimiento de los fundamentos teóricos. 👏';
-            } else if (gameState.score >= 60) {
-                message = '¡Buen trabajo! Sigues aprendiendo sobre mediación pedagógica. 📚';
+            // Generar mensaje personalizado según avatar y puntaje
+            let message = getPersonalizedMessage(gameState.selectedAnimal, gameState.score);
+            
+            document.getElementById('results-message').innerHTML = message;
+        }
+        
+        // Mensaje personalizado según avatar y puntaje
+        function getPersonalizedMessage(animal, score) {
+            let analysis = '';
+            
+            // Análisis según el animal
+            const animalAnalysis = {
+                buho: {
+                    trait: "reflexión profunda y observación crítica",
+                    pedagogy: "Como el búho sabio, tu perfil se alinea con la pedagogía reflexiva propuesta por Schön (1983), que valora el 'profesional reflexivo' capaz de examinar continuamente sus supuestos y prácticas.",
+                    strength: "capacidad de análisis teórico profundo",
+                    recommendation: "aplicar tu pensamiento crítico en contextos reales mediante aprendizaje situado"
+                },
+                delfin: {
+                    trait: "comunicación y colaboración en comunidades",
+                    pedagogy: "Como el delfín colaborativo, tu perfil resuena con Lave y Wenger (1991), quienes sostienen que 'el conocimiento emerge de la participación en comunidades de práctica'.",
+                    strength: "habilidad para construir conocimiento colectivamente",
+                    recommendation: "profundizar en los fundamentos teóricos que sustentan la práctica colaborativa"
+                },
+                mariposa: {
+                    trait: "transformación y adaptabilidad",
+                    pedagogy: "Como la mariposa transformadora, tu perfil conecta con Assmann (2002) y su pedagogía de la ternura, que entiende la educación como 'experiencias donde corporalidad, sensibilidad y conocimiento se implican mutuamente'.",
+                    strength: "flexibilidad para adaptarte a diversos contextos de aprendizaje",
+                    recommendation: "integrar tu apertura al cambio con marcos conceptuales sólidos de mediación pedagógica"
+                }
+            };
+            
+            const chosen = animalAnalysis[animal];
+            
+            // Mensaje según puntaje
+            if (score === 100) {
+                analysis = `
+                    <div style="text-align: left; line-height: 1.8;">
+                        <h3 style="color: #28a745; margin-bottom: 15px;">🌟 ¡Rendimiento Excepcional!</h3>
+                        <p><strong>Has obtenido un puntaje perfecto.</strong> Tu comprensión de la mediación pedagógica y pedagogía del aprendizaje es sobresaliente.</p>
+                        
+                        <p style="margin-top: 15px;"><strong>Tu elección del avatar revela:</strong> Te identificas con la ${chosen.trait}. ${chosen.pedagogy}</p>
+                        
+                        <p style="margin-top: 15px;"><strong>Integración perfecta:</strong> Tu puntaje máximo demuestra que no solo comprendes los cinco componentes de la mediación pedagógica (psicológico, filosófico, político, pedagógico y tecnológico) propuestos por Alzate-Ortiz et al. (2020), sino que también puedes aplicarlos críticamente. Tu ${chosen.strength} se complementa con sólido dominio teórico.</p>
+                        
+                        <p style="margin-top: 15px;"><strong>Conexión con el paradigma de la complejidad:</strong> Entiendes que la mediación pedagógica no es lineal sino sistémica, operando desde los principios dialógico, recursivo y hologramático de Morin. Como ${avatars[animal].name}, puedes navegar la incertidumbre educativa con rigor y sensibilidad.</p>
+                        
+                        <p style="margin-top: 15px; color: #667eea;"><em>Tu perfil es ideal para diseñar estrategias de mediación pedagógica transformadora que integren conocimiento técnico con compromiso ecosocial.</em></p>
+                    </div>
+                `;
+            } else if (score >= 80) {
+                analysis = `
+                    <div style="text-align: left; line-height: 1.8;">
+                        <h3 style="color: #28a745; margin-bottom: 15px;">👏 ¡Muy Buen Desempeño!</h3>
+                        <p><strong>Tienes un sólido entendimiento de los fundamentos teóricos.</strong></p>
+                        
+                        <p style="margin-top: 15px;"><strong>Tu avatar te define:</strong> Al elegir ${avatars[animal].name}, revelas valorar la ${chosen.trait}. ${chosen.pedagogy}</p>
+                        
+                        <p style="margin-top: 15px;"><strong>Fortaleza identificada:</strong> Tu ${chosen.strength} es evidente. Comprendes que la mediación pedagógica, según Gutiérrez y Prieto (1999), implica 'tratamiento de contenidos y formas de expresión dentro del horizonte de participación, creatividad y relacionalidad'.</p>
+                        
+                        <p style="margin-top: 15px;"><strong>Área de oportunidad:</strong> Para alcanzar dominio completo, profundiza en cómo los conceptos teóricos se materializan en prácticas concretas con tecnologías geoespaciales. Tu perfil de ${avatars[animal].name} sugiere que puedes ${chosen.recommendation}.</p>
+                        
+                        <p style="margin-top: 15px;"><strong>Relación con complejidad:</strong> Entiendes el principio dialógico (coexistencia de opuestos) y comienzas a intuir el recursivo (retroalimentaciones), pero puedes profundizar en el hologramático (cada parte contiene el todo).</p>
+                        
+                        <p style="margin-top: 15px; color: #667eea;"><em>Continúa integrando teoría y práctica desde tu fortaleza natural.</em></p>
+                    </div>
+                `;
+            } else if (score >= 60) {
+                analysis = `
+                    <div style="text-align: left; line-height: 1.8;">
+                        <h3 style="color: #ffc107; margin-bottom: 15px;">📚 ¡Buen Inicio en el Camino!</h3>
+                        <p><strong>Estás construyendo comprensión sobre mediación pedagógica.</strong></p>
+                        
+                        <p style="margin-top: 15px;"><strong>Significado de tu avatar:</strong> Elegiste ${avatars[animal].name}, lo cual indica que valoras la ${chosen.trait}. ${chosen.pedagogy}</p>
+                        
+                        <p style="margin-top: 15px;"><strong>Reflexión necesaria:</strong> Tu puntaje sugiere que conoces algunos conceptos clave, pero aún no los has integrado completamente. La mediación pedagógica no es solo técnica didáctica; es, como plantea Madriz (2020), 'juego de cercanía sin invadir, distancia sin abandonar', requiriendo equilibrio sutil entre acompañamiento y autonomía.</p>
+                        
+                        <p style="margin-top: 15px;"><strong>Oportunidad desde tu perfil:</strong> Como ${avatars[animal].name}, tu ${chosen.strength} es valiosa, pero necesitas fortalecerla con comprensión más profunda de autores como Freire (educación como praxis liberadora), Maturana (sistemas autopoiéticos) y Morin (pensamiento complejo).</p>
+                        
+                        <p style="margin-top: 15px;"><strong>Desafío:</strong> Reconoce que mediación pedagógica con TIC-G no es aplicar herramientas técnicas, sino crear experiencias donde tecnología, territorio y comunidad dialogan. Tu puntaje indica que puedes confundir 'uso de tecnología' con 'mediación pedagógica transformadora'.</p>
+                        
+                        <p style="margin-top: 15px; color: #667eea;"><em>Recomendación: ${chosen.recommendation}. Estudia casos concretos donde teoría se vuelve práctica.</em></p>
+                    </div>
+                `;
             } else {
-                message = 'Sigue estudiando. La mediación pedagógica es un campo fascinante por explorar. 💪';
+                analysis = `
+                    <div style="text-align: left; line-height: 1.8;">
+                        <h3 style="color: #dc3545; margin-bottom: 15px;">💪 Oportunidad de Crecimiento</h3>
+                        <p><strong>La mediación pedagógica es campo complejo que requiere estudio dedicado.</strong></p>
+                        
+                        <p style="margin-top: 15px;"><strong>Tu avatar revela potencial:</strong> Elegiste ${avatars[animal].name}, mostrando que valoras la ${chosen.trait}. ${chosen.pedagogy} Esta es base sólida para comenzar.</p>
+                        
+                        <p style="margin-top: 15px;"><strong>Diagnóstico honesto:</strong> Tu puntaje indica necesidad de revisar fundamentos básicos. No se trata de memorizar definiciones, sino de comprender que mediación pedagógica transforma cómo concebimos la educación: de 'depósito bancario' (Freire) a 'construcción colectiva de significados'.</p>
+                        
+                        <p style="margin-top: 15px;"><strong>Desafío identificado:</strong> Puede que confundas 'enseñar con tecnología' con 'mediar pedagógicamente'. Gutiérrez y Prieto (1999) son claros: mediación NO es técnica, es 'tratamiento que hace posible el acto educativo dentro del horizonte de participación, creatividad, expresividad y relacionalidad'.</p>
+                        
+                        <p style="margin-top: 15px;"><strong>Tu avatar sugiere camino:</strong> Como ${avatars[animal].name}, tienes ${chosen.strength}. Usa esto como punto de partida: ${chosen.recommendation}.</p>
+                        
+                        <p style="margin-top: 15px;"><strong>Ruta de mejora:</strong> Comienza estudiando los cinco componentes de Alzate-Ortiz (psicológico, filosófico, político, pedagógico, tecnológico). Luego integra con Lave y Wenger (comunidades de práctica) y Morin (complejidad). Solo después podrás diseñar mediaciones transformadoras con TIC-G.</p>
+                        
+                        <p style="margin-top: 15px; color: #667eea;"><em>Recuerda: todo doctorado comienza reconociendo lo que no sabemos. Tu ${chosen.trait} es fortaleza valiosa si la complementas con rigor teórico.</em></p>
+                    </div>
+                `;
             }
             
-            document.getElementById('results-message').textContent = message;
+            return analysis;
         }
 
         // Reiniciar juego
